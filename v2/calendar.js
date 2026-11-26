@@ -51,7 +51,7 @@
   }
   function childFor(event) {
     const subject = event.subject.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    const names = typeof cfg !== 'undefined' ? cfg.names : ['Maia','Thaís'];
+    const names = typeof cfg !== 'undefined' ? cfg.names : ['Child 1','Child 2'];
     const matches = names.filter(name => subject.includes(name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()));
     return matches.length ? matches.join(' & ') : 'Check who is attending';
   }
@@ -75,7 +75,7 @@
       }).join(''):'')+'</article>';
   }
   const transportPrefix = 'sm.transport.v2.';
-  const children = () => typeof cfg === 'undefined' ? ['Maia','Thaís'] : cfg.names;
+  const children = () => typeof cfg === 'undefined' ? ['Child 1','Child 2'] : cfg.names;
   function tripsFor(date) {
     const trips = [{id:'school', title:'School', legs:['Drop-off','Pick-up / after-school care']}];
     for (const event of eventsOn(date)) {
