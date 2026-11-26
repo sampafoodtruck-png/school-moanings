@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --maia:#2FD4B4;
-  --thais:#FF6FA5;
+  --child-one:#2FD4B4;
+  --child-two:#FF6FA5;
   --ink:#0C1026;
   --paper:#F2F4FF;
   --sky-a:#131A3A;
@@ -144,7 +144,7 @@ body::before{
 
 #win{background:rgba(8,11,30,.95)}
 .name-in{margin-top:1.2em;font:inherit;font-size:clamp(18px,3vh,30px);font-weight:600;text-align:center;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.3);color:var(--paper);border-radius:14px;padding:.5em .8em;width:min(90vw,16ch)}
-.name-in:focus{outline:none;border-color:var(--maia)}
+.name-in:focus{outline:none;border-color:var(--child-one)}
 .name-btn{margin-top:.8em;font:inherit;font-size:clamp(15px,2.2vh,22px);font-weight:600;cursor:pointer;background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:.6em 1.5em}
 
 #edit{background:rgba(8,11,30,.97);place-items:start center;overflow-y:auto}
@@ -173,7 +173,7 @@ body::before{
   .phaseword{grid-column:1/-1;text-align:left;margin-left:0}
 }
 </style>
-<link rel="stylesheet" href="calendar.css">
+<link rel="stylesheet" href="calendar.css?v=anon1">
 </head>
 <body>
 <div id="app"></div>
@@ -242,13 +242,13 @@ body::before{
 
 /* ============ DEFAULTS ============ */
 const DEFAULT = {
-  names:["Maia","Tha\u00eds"],
+  names:["Child 1","Child 2"],
   colours:["#2FD4B4","#FF6FA5"],
   danceSecs:45,
   morning:{
     end:"08:00",
     tasks:[
-      ["\u{1F305} Wake up","\u{1F6BD} Toilet","\u{1F963} Breakfast|dance","\u{1F48A} Medication|med","\u{1F455} School clothes|dance",
+      ["\u{1F305} Wake up","\u{1F6BD} Toilet","\u{1F963} Breakfast|dance","\u{2705} Morning check-in","\u{1F455} School clothes|dance",
        "\u{1F45F} School shoes","\u{1FAA5} Brush teeth","\u{1F487} Hair","\u{1F9F4} Sunscreen","\u{1F392} Pack bag","\u{1F6AA} Out the door"],
       ["\u{1F305} Wake up","\u{1F6BD} Toilet","\u{1F963} Breakfast|dance","\u{1F455} School clothes|dance",
        "\u{1F45F} School shoes","\u{1FAA5} Brush teeth","\u{1F487} Hair","\u{1F9F4} Sunscreen","\u{1F392} Pack bag","\u{1F6AA} Out the door"]
@@ -476,7 +476,7 @@ function boardHTML(){
       '<div class="mascot-seat">'+mascotSVG(m)+'<div class="mascot-name">'+(day.mascot?day.mascot.replace(/[&<>"\']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\'":"&#39;"}[ch];}):"Not named yet")+'</div></div>'+
       '<div class="phaseword">'+s.word+'</div>'+
     '</div>'+
-    '<div data-school-banner hidden aria-label="Today at school" style="border-left:4px solid var(--maia);padding:10px 16px;background:var(--lane);font-size:clamp(18px,2vw,30px);font-weight:650;overflow-wrap:anywhere"></div>'+
+    '<div data-school-banner hidden aria-label="Today at school" style="border-left:4px solid var(--child-one);padding:10px 16px;background:var(--lane);font-size:clamp(18px,2vw,30px);font-weight:650;overflow-wrap:anywhere"></div>'+
     '<div class="lanes">'+[0,1].map(laneHTML).join("")+'</div></div>';
 }
 
@@ -672,7 +672,7 @@ if(fakeBase!==null||speed>1){
 render(); checkMoments();
 setInterval(tick, speed>1?250:15000);
 </script>
-<script src="calendar.js?v=112d5cf"></script>
+<script src="calendar.js?v=anon1"></script>
 <script src="parent-updates.js"></script>
 </body>
 </html>
