@@ -174,6 +174,28 @@ body::before{
 }
 </style>
 <link rel="stylesheet" href="calendar.css?v=anon1">
+<style>
+@media (orientation:landscape) and (min-width:800px) {
+  .tv-board #app {height:100dvh;min-height:0}
+  .tv-board .board {height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:1vh 1vw;padding:1.4vh 1vw}
+  .tv-board .horizon {grid-area:1/1;padding:0}
+  .tv-board [data-school-banner] {grid-area:2/1}
+  .tv-board .lanes {grid-area:3/1;min-height:0;gap:.65vw}
+  .tv-board .lane-head {padding:1vh .7vw}
+  .tv-board .pie {width:9vh;height:9vh}
+  .tv-board .tasks {padding:0 .55vw .8vh;gap:.35vh}
+  .tv-board .task {min-height:0;padding:0 .5vw;gap:.45vw}
+  .tv-board #calendar-section {grid-area:1/2/4/3;min-height:0;min-width:0;align-self:stretch;padding:0}
+  .tv-board .cal-today {gap:.55vw}
+  .tv-board .cal-today>section,.tv-board .cal-day {padding:.65em;min-width:0}
+  .tv-board #calendar-section h3 {margin-bottom:.35em}
+  .tv-board .cal-event,.tv-board .cal-check {padding:.23em 0}
+  .tv-board .cal-status,.tv-board .cal-nav {margin:.45em 0}
+  .tv-board .cal-event,.tv-board .cal-day {overflow-wrap:anywhere}
+  .tv-board .cal-week {grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:.35em}
+  .tv-board .cal-day {min-height:0}
+}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -320,6 +342,7 @@ if(chan) chan.onmessage=function(e){
 /* ============ URL OPTIONS ============ */
 const qs=new URLSearchParams(location.search);
 const view=(qs.get("view")||"board").toLowerCase();
+if (view === "board") document.documentElement.classList.add("tv-board");
 const modeOverride=(qs.get("mode")||"").toLowerCase();
 const fakeTime=qs.get("t");
 const speed=Math.max(1,Number(qs.get("speed"))||1);
@@ -674,7 +697,34 @@ setInterval(tick, speed>1?250:15000);
 </script>
 <script src="calendar.js?v=anon1"></script>
 <script src="parent-updates.js"></script>
+
+
+
+
+<script>
+/* Fit the family column independently so busy days keep every routine task visible. */
+if (view === 'board') {
+  const wideScreen = matchMedia('(orientation:landscape) and (min-width:800px)');
+  function fitFamilyPanels() {
+    const panel = document.getElementById('calendar-section');
+    if (!panel) return;
+    panel.style.zoom = '';
+    if (!wideScreen.matches) return;
+    let low = 0, high = 1;
+    for (let step = 0; step < 10; step++) {
+      const fits = panel.scrollHeight <= panel.clientHeight && panel.scrollWidth <= panel.clientWidth;
+      const zoom = Number(panel.style.zoom) || 1;
+      if (fits && zoom === 1) return;
+      if (fits) low = zoom; else high = zoom;
+      panel.style.zoom = String((low + high) / 2);
+    }
+    panel.style.zoom = String(low || (low + high) / 2);
+  }
+  new MutationObserver(fitFamilyPanels).observe(app,{childList:true,subtree:true});
+  window.addEventListener('resize',fitFamilyPanels);
+  document.fonts.ready.then(fitFamilyPanels);
+  fitFamilyPanels();
+}
+</script>
 </body>
 </html>
-
-
