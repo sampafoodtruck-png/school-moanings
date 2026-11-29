@@ -692,6 +692,34 @@ if(fakeBase!==null||speed>1){
   dd.textContent="Practice run"+(speed>1?" \u00b7 "+speed+"\u00d7 speed":"");
   dd.classList.add("on");
 }
+
+/* A family setup link configures this browser without publishing household details. */
+function applyFamilySetup(fragment) {
+  const setup = new URLSearchParams(fragment.slice(1));
+  if (setup.get("setup") !== "family") return false;
+  const names = [setup.get("first"), setup.get("second")];
+  if (!names.every(name => typeof name === "string" && /^[\p{L}][\p{L} '-]{0,29}$/u.test(name))) return false;
+  cfg.names = names;
+  if (setup.get("morningReminder") === "1") {
+    const tasks = cfg.morning.tasks[0];
+    let index = tasks.findIndex(line => parse(line).med || /^medication\b/i.test(parse(line).lbl));
+    if (index < 0) {
+      index = tasks.findIndex(line => parse(line).lbl === "Morning check-in");
+      if (index < 0) index = tasks.length;
+      for (const group of [day.done, day.skipped]) {
+        group.morning[0] = group.morning[0].filter(i => i !== index);
+      }
+    }
+    tasks[index] = "💊 Medication · 7:30 am|med";
+  }
+  store.set("sm.cfg3",cfg);
+  store.set("sm.day3",day);
+  history.replaceState(null,"",location.pathname + location.search);
+  broadcast();
+  return true;
+}
+applyFamilySetup(location.hash);
+
 render(); checkMoments();
 setInterval(tick, speed>1?250:15000);
 </script>
